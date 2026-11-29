@@ -11,7 +11,7 @@ Not to be confused with other people named Jack Homer: this is the software engi
 - [Tableside](https://jackhomer.com/business/): his small web studio for local businesses
 - [Contact](https://jackhomer.com/contact/)
 
-## Writing
+## Project write-ups
 
 - [A multi-agent translation pipeline: 1,081 documents at $2.31 each](https://jackhomer.com/writing/multi-agent-translation/)
 - [How Backpressure grades a system-design interview](https://jackhomer.com/writing/grading-system-design/)
