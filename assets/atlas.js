@@ -148,7 +148,7 @@ const CONSTELLATIONS = [
           'Shared by the house: saved listings, notes, tour times with overlap warnings, standing rules (neighborhoods the group has ruled out), and a listing disappears once three roommates thumbs-down it.',
         ],
         st:'React · TypeScript · Vite · Express · SQLite · Leaflet · Claude Code (claude -p). Nightly crawl of Redfin, ApartmentList, Zumper and Rent.com into SQLite on a VPS. Source is public; the app itself is invite-only and password protected.'},
-      {nm:'Hanabi',            g:'invite-only Hanabi for iPhone', m:2, k:'invite', cx:520, cy:172, url:'https://hanabi.5-78-207-54.sslip.io', img:'/screenshots/hanabi.webp', page:'/projects/hanabi/',
+      {nm:'Hanabi',            g:'invite-only Hanabi web app for iPhone', m:2, k:'invite', cx:520, cy:172, url:'https://hanabi.5-78-207-54.sslip.io', img:'/screenshots/hanabi.webp', page:'/projects/hanabi/',
         d:'The cooperative fireworks card game, built for a phone screen and a private group of friends. Private: you can only get in with an emailed invite, and every sign-in is a one-time link, so there is nothing to browse without one.',
         hi:[
           'Invite only, by email: an allowlist decides who may sign in at all, and the only credential is a one-time magic link that expires. No passwords to leak, no public sign-up, and revoking an address kills its sessions.',
