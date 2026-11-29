@@ -219,7 +219,7 @@ const CONSTELLATIONS = [
         ]},
       {nm:'Action Network',     g:'SWE intern · 2021',    m:3, k:'work', cx:210, cy:600, d:'Software engineering intern at The Action Network, 2021. Where the deploying started.'},
       {nm:"VT · CS '23",        g:'BS Computer Science',  m:2, k:'work', cx:95,  cy:665, d:'BS Computer Science, Virginia Tech, 2023. The origin point.'},
-      {nm:'KidDataViz',         g:'VT capstone · 2023',   m:4, k:'src', cx:110, cy:545, src:GH+'/KidDataViz', d:'Virginia Tech senior capstone: data visualization for kids. The oldest light in this sky.'},
+      {nm:'KidDataViz',         g:'VT capstone · 2022',   m:4, k:'src', cx:110, cy:545, src:GH+'/KidDataViz', d:'Virginia Tech senior capstone: data visualization for kids. The oldest light in this sky.'},
     ],
     // The Worked Day: the career path (VT → Action Network → C3) with the capstone branching off
     edges:[[2,1],[1,0],[2,3]],
