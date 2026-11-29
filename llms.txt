@@ -40,7 +40,7 @@ Not to be confused with other people named Jack Homer: this is the software engi
 - [Songrank](https://jackhomer.com/projects/songrank/): Rank your most-played Spotify tracks through head-to-head comparisons, then export the result as a real playlist.
 - [Sticker Maker](https://jackhomer.com/projects/sticker-maker/): Cut anything out of a photo and turn it into a sticker, in the browser with no account. Exports sized for Discord, Telegram and WhatsApp.
 - [WikiGame](https://jackhomer.com/projects/wikigame/): WikiGame is a daily Wikipedia race: the same two articles for everyone, only in-page links to get between them, and a solver bot that sets your par.
-- [Wikipedia Game Solver](https://jackhomer.com/projects/wikipedia-game-solver/): Wikipedia Game Solver walks the links from one Wikipedia article to another by text similarity, or runs a bidirectional search for the shortest path.
+- [Wikipedia Game Solver](https://jackhomer.com/projects/wikipedia-game-solver/): Wikipedia Game Solver finds a path of links between two Wikipedia articles, by a greedy walk on text similarity or a search from both ends.
 
 ## Elsewhere
 

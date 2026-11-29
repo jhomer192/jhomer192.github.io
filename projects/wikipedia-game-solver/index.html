@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-<title>Building a Wikipedia Link Finder · Jack Homer</title>
-<meta name="description" content="Wikipedia Game Solver walks the links from one Wikipedia article to another by text similarity, or runs a bidirectional search for the shortest path.">
+<title>Wikipedia Game Solver: How It Finds a Path · Jack Homer</title>
+<meta name="description" content="Wikipedia Game Solver finds a path of links between two Wikipedia articles, by a greedy walk on text similarity or a search from both ends.">
 <meta name="author" content="Jack Homer">
 <link rel="canonical" href="https://jackhomer.com/projects/wikipedia-game-solver/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Building a Wikipedia Link Finder · Jack Homer">
+<meta property="og:title" content="Wikipedia Game Solver: How It Finds a Path · Jack Homer">
 <meta property="og:description" content="Give it any two Wikipedia articles and watch it find a path between them, hopping link to link.">
 <meta property="og:url" content="https://jackhomer.com/projects/wikipedia-game-solver/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -22,15 +22,15 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="Wikipedia Game Solver screenshot">
-<meta name="twitter:title" content="Building a Wikipedia Link Finder · Jack Homer">
-<meta name="twitter:description" content="Wikipedia Game Solver walks the links from one Wikipedia article to another, scoring each step by how close it gets to the goal, or runs a bidirectional search for the shortest path.">
+<meta name="twitter:title" content="Wikipedia Game Solver: How It Finds a Path · Jack Homer">
+<meta name="twitter:description" content="Wikipedia Game Solver finds a path of links between two Wikipedia articles, by a greedy walk on text similarity or a search from both ends.">
 <meta name="twitter:image" content="https://jackhomer.com/og/wikipedia-game-solver.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/atlas.css?v=39">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="__UMAMI_WEBSITE_ID__"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Wikipedia Game Solver","description":"Wikipedia Game Solver walks the links from one Wikipedia article to another, scoring each step by how close it gets to the goal, or runs a bidirectional search for the shortest path.","url":"https://jackhomer.com/projects/wikipedia-game-solver/","image":"https://jackhomer.com/og/wikipedia-game-solver.png","author":{"@type":"Person","name":"Jack Homer","url":"https://jackhomer.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jack Homer","item":"https://jackhomer.com"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://jackhomer.com/projects/"},{"@type":"ListItem","position":3,"name":"Wikipedia Game Solver","item":"https://jackhomer.com/projects/wikipedia-game-solver/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Wikipedia Game Solver","description":"Wikipedia Game Solver finds a path of links between two Wikipedia articles, by a greedy walk on text similarity or a search from both ends.","url":"https://jackhomer.com/projects/wikipedia-game-solver/","image":"https://jackhomer.com/og/wikipedia-game-solver.png","author":{"@type":"Person","name":"Jack Homer","url":"https://jackhomer.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jack Homer","item":"https://jackhomer.com"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://jackhomer.com/projects/"},{"@type":"ListItem","position":3,"name":"Wikipedia Game Solver","item":"https://jackhomer.com/projects/wikipedia-game-solver/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -84,18 +84,19 @@
       roughly the right way; the solver has to turn that hunch into a number. So at each article it pulls
       the outbound links, reads a little of what each one is about, and measures how much that text
       overlaps with the destination article's text. The link that overlaps the most wins, and the walk
-      moves on. No backtracking, no lookahead, just the best-looking step, taken over and over until it
-      arrives or gives up.
+      moves on. It also cheats a little in a way a person can't: before starting, it fetches the pages
+      that link to the target, and if the current page links to one of them, it takes that link straight
+      away.
     </p>
 
     <h2>How it picks a hop</h2>
     <ul>
-      <li><strong>Greedy similarity walk</strong>, the default mode: at each page it scores the outbound links by TF-IDF cosine similarity against the target article and jumps to the best unvisited one, repeating until it lands on the goal. It is a heuristic, so the path it returns is usually not the shortest one.</li>
-      <li><strong>Reads before it leaps</strong>: for every step it batch-fetches the intro extract of up to 40 candidate links, builds TF-IDF vectors over those intros plus the target, and ranks them, so the choice is based on what each page is actually about.</li>
-      <li><strong>Knows when to quit</strong>: it caps the run at 50 hops, never revisits a page, and aborts if the best candidate scores below a small threshold, meaning nothing on the page looks meaningfully connected to the target.</li>
-      <li><strong>Runs entirely in the browser</strong>: every request goes straight to the live public MediaWiki API with CORS, so there's no API key, no backend, and nothing to host beyond static files.</li>
-      <li><strong>Shows its reasoning</strong>: the path renders as a chain of cards so you can see each hop the walker chose and how the trail got from start to finish.</li>
-      <li><strong>Shortest-path mode</strong>: a toggle in the toolbar swaps the walker for a bidirectional breadth-first search, which expands outward links from the start and backlinks from the target one level at a time until the two frontiers meet. It costs many more API calls, and it returns a genuine shortest path inside the depth cap.</li>
+      <li><strong>Greedy similarity walk</strong>, the default mode: at each page it first checks for a link to one of up to 500 pages that link to the target. If there isn't one, it scores the outbound links by TF-IDF cosine similarity against the target article, adds small boosts for title overlap and big hub pages, and jumps to the best unvisited one. It is a heuristic, so the path it returns is usually not the shortest one.</li>
+      <li><strong>Reads before it leaps</strong>: for every step it batch-fetches the intro extract of up to 40 candidate links, builds TF-IDF vectors over those intros plus the target, and ranks them, so the choice is based on what each page is actually about. Those 40 are the first ones the API returns, which is alphabetical order, so a good link late in the alphabet can be missed.</li>
+      <li><strong>Knows when to quit</strong>: it caps each try at 50 hops and never revisits a page. If the best candidate scores weakly two steps in a row, or it hits a dead end, it gives up on that walk and starts again from the beginning down a different route, up to three tries. It also spots loops through near-identical titles like "1994 in film", "1995 in film" and jumps elsewhere.</li>
+      <li><strong>Runs entirely in the browser</strong>: the solver's requests go straight to the live public MediaWiki API with CORS, so there's no API key, no backend, and nothing to host beyond static files.</li>
+      <li><strong>Shows its reasoning</strong>: the path renders as a chain of cards, and each scored hop lists the top five candidates with their scores, so you can see why it went where it went.</li>
+      <li><strong>Shortest-path mode</strong>: a toggle in the toolbar swaps the walker for a bidirectional breadth-first search, which expands outward links from the start and backlinks from the target one level at a time until the two frontiers meet. It costs many more API calls. To stay polite to the API it reads at most 500 links per page and 600 pages per level, so it returns the shortest route among the pages it checked, within the max-hops setting, and a shorter one can occasionally slip past.</li>
     </ul>
 
     <h2>Built with</h2>
