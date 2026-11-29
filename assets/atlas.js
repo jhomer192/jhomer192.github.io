@@ -166,7 +166,7 @@ const CONSTELLATIONS = [
           'Live updates: trades and settlements appear on every open screen as they happen. Invites go out by link, QR code or username search.',
           'No real money anywhere. Points cannot be bought, sold or cashed out.',
         ],
-        st:'React 19 · Vite · a plain Node server · Postgres on Supabase, with Supabase phone sign-in (password plus an SMS code). Self-hosted behind Caddy. An iPhone build is in progress.'},
+        st:'React 19 · Vite · a plain Node server · Postgres on Supabase, with Supabase phone sign-in (password plus an SMS code). Self-hosted behind Caddy. The iPhone app is a Capacitor wrapper around the same web app that adds push notifications (beta on TestFlight).'},
       {nm:'Sticker Maker', g:'cut-out stickers from any photo', m:2, k:'demo', cx:720, cy:250, url:'https://stickers.jackhomer.com', img:'/screenshots/sticker-maker.webp', page:'/projects/sticker-maker/',
         d:'Cut anything out of a photo and turn it into a sticker. Tap the subject and a model running on your phone lifts it out; brush, lasso and wand tools fix the edges. Copy or share it anywhere, or export files sized for Discord, Telegram or WhatsApp. No account.',
         hi:[
@@ -177,7 +177,7 @@ const CONSTELLATIONS = [
           'Packs to share: publish a pack and you get a link. A public pack shows up in Explore only after review, and anyone can report one.',
           'Private by default: editing happens on the phone, and nothing is uploaded until you choose to publish.',
         ],
-        st:'React 19 · TypeScript · Vite · MediaPipe in the browser; Node 24 with node:sqlite behind Caddy for shared packs. A native iPhone version with an iMessage sticker extension is in progress.'},
+        st:'React 19 · TypeScript · Vite · MediaPipe in the browser; Node 24 with node:sqlite behind Caddy for shared packs. The iPhone app (beta on TestFlight) adds an iMessage sticker extension and a Share extension.'},
       {nm:'Holdbreaker', g:'waits on hold so you do not have to', m:2, k:'priv', cx:480, cy:320, lp:'R', page:'/projects/holdbreaker/',
         d:'A phone app that calls a company for you, works through the phone menu, waits on hold, and rings you the moment a person picks up. It is in private testing against a simulated phone line and has not called a real company yet.',
         hi:[
