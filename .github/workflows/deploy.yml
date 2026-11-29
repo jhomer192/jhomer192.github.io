@@ -27,7 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # gen_sitemap.py walks each page's commits for <lastmod> (skipping ?v= bumps),
+          # gen_sitemap.py walks each page's commits for <lastmod> (skipping ?v= bumps and head-only edits),
           # which needs real history rather than the default single commit.
           fetch-depth: 0
 

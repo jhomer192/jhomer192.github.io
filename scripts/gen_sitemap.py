@@ -6,8 +6,9 @@ enough to get it into the sitemap — there is no second list to keep in step.
 
 Every index.html under the repo root becomes a URL, except pages that opt out
 with <meta name="robots" content="noindex"> (404.html does). lastmod comes from
-the file's last commit that changed more than the ?v= cache buster; changefreq
-and priority are omitted deliberately, as Google ignores both.
+the file's last commit that changed its <body> by more than the ?v= cache
+buster; changefreq and priority are omitted deliberately, as Google ignores
+both.
 
     python3 scripts/gen_sitemap.py [--check]
 
@@ -51,15 +52,24 @@ def _git(*args: str) -> subprocess.CompletedProcess:
                           capture_output=True, text=True, errors="replace")
 
 
+# Only the <body> counts. Head-only edits (title, meta description, JSON-LD)
+# change how a page is listed, not what it says.
+BODY = re.compile(r"<body\b.*</body>", re.S | re.I)
+
+
 def _content(rev: str, rel: str) -> str | None:
     r = _git("show", f"{rev}:{rel}")
-    return VERSION.sub(r".\1", r.stdout) if r.returncode == 0 else None
+    if r.returncode != 0:
+        return None
+    body = BODY.search(r.stdout)
+    return VERSION.sub(r".\1", body.group(0) if body else r.stdout)
 
 
 def lastmod(p: Path) -> str:
     """Date of the last commit that changed what the page says.
 
-    Commits that only bump the ?v=NN cache buster touch every page at once;
+    Edits confined to <head> don't count, and nor do commits that only bump
+    the ?v=NN cache buster. Cache-buster bumps touch every page at once;
     counting them would stamp the whole site with that day's date and teach
     Google to ignore lastmod. Each commit is judged by comparing the page with
     its first parent's copy, so merges and reordered lines are counted too.

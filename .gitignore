@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # local agent planning + lessons
 .claude/
+__pycache__/
