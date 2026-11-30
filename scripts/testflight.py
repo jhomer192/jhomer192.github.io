@@ -37,7 +37,7 @@ def collect():
             continue
         name = app['attributes']['name']
         name = RENAME.get(name, name.split(':')[0].strip())
-        best, in_review = None, False
+        best, in_review, link = None, False, groups[0]['attributes']['publicLink']
         for g in groups:
             r = api(f'/builds?filter[app]={app["id"]}&filter[betaGroups]={g["id"]}'
                     '&include=buildBetaDetail&limit=200&sort=-uploadedDate')
@@ -56,7 +56,7 @@ def collect():
             apps.append({'name': name, 'status': 'available', 'link': best[2], 'build': best[1],
                          'expires': best[0][:10]})
         elif in_review:
-            apps.append({'name': name, 'status': 'in review'})
+            apps.append({'name': name, 'status': 'in review', 'link': link})
     apps.sort(key=lambda a: a['name'].lower())
     return {'apps': apps}
 
@@ -75,7 +75,8 @@ def render(data):
             out.append(f'    <p>\n      <a href="{a["link"]}">{a["name"]}</a><br>\n'
                        f'      Build {a["build"]} · expires {human(a["expires"])}\n    </p>')
         else:
-            out.append(f'    <p>\n      {a["name"]}<br>\n'
+            label = f'<a href="{a["link"]}">{a["name"]}</a>' if a.get('link') else a['name']
+            out.append(f'    <p>\n      {label}<br>\n'
                        '      A new build is waiting for Apple\'s beta review. The link returns when it clears.\n    </p>')
     return '\n'.join(out)
 
