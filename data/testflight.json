@@ -1,0 +1,22 @@
+{
+  "apps": [
+    {
+      "name": "Call It",
+      "status": "available",
+      "link": "https://testflight.apple.com/join/5MDK1z7f",
+      "build": "29924997",
+      "expires": "2027-02-21"
+    },
+    {
+      "name": "Sticker Maker",
+      "status": "available",
+      "link": "https://testflight.apple.com/join/7WgTzgk6",
+      "build": "78",
+      "expires": "2027-02-27"
+    },
+    {
+      "name": "Yapper",
+      "status": "in review"
+    }
+  ]
+}
