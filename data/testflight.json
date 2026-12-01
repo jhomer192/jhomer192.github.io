@@ -16,8 +16,10 @@
     },
     {
       "name": "Yapper",
-      "status": "in review",
-      "link": "https://testflight.apple.com/join/hY7KhWgK"
+      "status": "available",
+      "link": "https://testflight.apple.com/join/hY7KhWgK",
+      "build": "5",
+      "expires": "2027-02-28"
     }
   ]
 }
