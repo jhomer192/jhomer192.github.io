@@ -11,14 +11,14 @@
       "name": "Sticker Maker",
       "status": "available",
       "link": "https://testflight.apple.com/join/7WgTzgk6",
-      "build": "78",
-      "expires": "2027-02-27"
+      "build": "84",
+      "expires": "2027-03-01"
     },
     {
       "name": "Yapper",
       "status": "available",
       "link": "https://testflight.apple.com/join/hY7KhWgK",
-      "build": "8",
+      "build": "9",
       "expires": "2027-03-01"
     }
   ]
