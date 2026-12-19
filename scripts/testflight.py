@@ -47,7 +47,7 @@ def collect():
                 s = state.get(b['relationships']['buildBetaDetail']['data']['id'])
                 if a['processingState'] != 'VALID' or a['expired']:
                     continue
-                if s == 'IN_BETA_TESTING':
+                if s in ('IN_BETA_TESTING', 'BETA_APPROVED'):
                     if not best or a['expirationDate'] > best[0]:
                         best = (a['expirationDate'], a['version'], g['attributes']['publicLink'])
                 elif s in ('WAITING_FOR_BETA_REVIEW', 'IN_BETA_REVIEW'):
