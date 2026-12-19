@@ -15,6 +15,20 @@
       "expires": "2027-03-11"
     },
     {
+      "name": "Gazette",
+      "status": "available",
+      "link": "https://testflight.apple.com/join/AMCRv4hk",
+      "build": "3",
+      "expires": "2027-03-12"
+    },
+    {
+      "name": "Holdbreaker",
+      "status": "available",
+      "link": "https://testflight.apple.com/join/bhJnmXUm",
+      "build": "5",
+      "expires": "2027-03-12"
+    },
+    {
       "name": "Sticker Maker",
       "status": "available",
       "link": "https://testflight.apple.com/join/7WgTzgk6",
