@@ -207,7 +207,7 @@ const CONSTELLATIONS = [
     labelAt:[230, 405], box:[40, 380, 410, 700],
     figure:[{label:"The Worked Day", x:215, y:540}],
     stars:[
-      {nm:'C3 AI',              g:'Forward Deployed Engineer · 2024–present', m:1, k:'work', cx:340, cy:455, d:'Forward Deployed Engineer at C3 AI (Redwood City), embedded with customers to ship production AI end to end.',
+      {nm:'C3 AI',              g:'FDE Manager · Head of Federal Presales · 2024–present', m:1, k:'work', cx:340, cy:455, d:'Forward Deployed Engineering Manager and Head of Federal Presales at C3 AI (Redwood City), embedded with customers to ship production AI end to end.',
         hi:[
           'U.S. Marine Corps (2024–present): technical lead across a multi-program portfolio, running three concurrent teams. Workforce planning and logistics; took one program from a 108-page spec to production.',
           'Property appraisal (2024): led C3\'s assessor application across a run of Connecticut towns, with data ingestion, parcel data modeling, IAAO dashboards, mass appraisal, and automated valuation.',
